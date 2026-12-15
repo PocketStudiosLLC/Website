@@ -5,7 +5,7 @@
   const BROWSERS = { firefox: "Firefox", chrome: "Chrome" };
   const BADGE_LABELS = { ...PLATFORMS, ...BROWSERS };
   const TYPES = { applications: "application", games: "game" };
-  const LINK_LABELS = { learnMore: "Learn More", store: "View in Store", download: "Download", source: "View on GitHub" };
+  const LINK_LABELS = { learnMore: "Learn More", store: "View in Store", download: "Download", source: "View on GitHub", sourceFirefox: "Firefox Source", sourceChrome: "Chrome Source" };
 
   const ROUTES = {
     about: {
@@ -261,7 +261,7 @@
 
   function primaryLink(product) {
     const links = product.links || {};
-    return ["learnMore", "store", "download", "source"].map((key) => links[key]).find(Boolean) || "";
+    return ["learnMore", "store", "download", "source", "sourceFirefox", "sourceChrome"].map((key) => links[key]).find(Boolean) || "";
   }
 
   function buildTile(product) {

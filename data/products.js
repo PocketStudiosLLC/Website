@@ -10,6 +10,8 @@
 //               (extensions use "firefox", "chrome")
 //   image       Optional path to a square thumbnail (e.g. "images/my-app.png")
 //   links       Optional { learnMore, store, download, source } URLs
+//               (extensions on both browsers can use sourceFirefox and
+//               sourceChrome instead of source)
 //
 // Example:
 //   {
@@ -51,21 +53,24 @@ window.PRODUCTS = [
     links: { source: "https://github.com/PocketStudiosLLC/3D-Stacker" }
   },
   {
-    id: "recolor-firefox",
-    name: "Recolor for Firefox",
+    id: "recolor",
+    name: "Recolor",
     type: "extension",
     description: "Adds transparency and a customizable background to YouTube and other sites.",
-    platforms: ["firefox"],
+    platforms: ["firefox", "chrome"],
     image: "images/recolor.svg",
-    links: { source: "https://github.com/PocketStudiosLLC/Firefox-Recolor" }
+    links: {
+      sourceFirefox: "https://github.com/PocketStudiosLLC/Firefox-Recolor",
+      sourceChrome: "https://github.com/PocketStudiosLLC/Recolor-for-Chrome"
+    }
   },
   {
-    id: "recolor-chrome",
-    name: "Recolor for Chrome",
+    id: "time-manager",
+    name: "Time Manager",
     type: "extension",
-    description: "Adds transparency and a customizable background to your browsing experience.",
-    platforms: ["chrome"],
-    image: "images/recolor.svg",
-    links: { source: "https://github.com/PocketStudiosLLC/Recolor-for-Chrome" }
+    description: "See how much time you spend on each site, set daily limits, and finish the video or song you're on when time runs out.",
+    platforms: ["firefox"],
+    image: "images/time-manager.svg",
+    links: { source: "https://github.com/PocketStudiosLLC/Time-Manager" }
   }
 ];
