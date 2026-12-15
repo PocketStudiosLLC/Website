@@ -23,10 +23,6 @@
     contact: {
       title: "Contact | Pocket Studios LLC",
       description: "Contact Pocket Studios LLC for bug reports, support, and business inquiries."
-    },
-    privacy: {
-      title: "Privacy Policy | Pocket Studios LLC",
-      description: "How Pocket Studios LLC and its apps handle information, including advertising provided by Google AdMob."
     }
   };
 
@@ -39,6 +35,9 @@
   // ---------- Routing ----------
 
   function parseHash() {
+    // The privacy policy lives on its own page so it can be linked directly.
+    if (/^#\/?privacy\b/.test(location.hash)) location.replace("privacy.html");
+
     const raw = location.hash.replace(/^#\/?/, "");
     const [path, query = ""] = raw.split("?");
     return {

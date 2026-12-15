@@ -517,3 +517,33 @@ main { flex: 1; outline: none; }
 /* ---------- Legal pages ---------- */
 .legal h2 { font-size: 20px; color: var(--text); margin: 36px 0 12px; }
 .legal p + h2 { margin-top: 36px; }
+.legal ul { margin: 12px 0 0; padding-left: 22px; }
+.legal li + li { margin-top: 8px; }
+.legal ul + p, .legal p + ul { margin-top: 16px; }
+.legal strong { color: var(--text); font-weight: 600; }
+
+/* Privacy page: policy text with app Terms of Service icons on the right */
+.legal-layout { display: grid; grid-template-columns: minmax(0, 680px) 240px; gap: 56px; align-items: start; }
+.terms-aside { position: sticky; top: 96px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); }
+.terms-aside h2 { font-size: 16px; color: var(--text); }
+.terms-aside p { margin-top: 4px; font-size: 14px; color: var(--text-muted); }
+.terms-apps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
+.terms-apps a { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--radius-sm); color: var(--text); font-weight: 500; text-decoration: none; }
+.terms-apps a:hover, .terms-apps a:focus-visible { background: var(--accent-soft); color: var(--accent); }
+.terms-apps img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+@media (max-width: 900px) {
+  .legal-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .terms-aside { position: static; order: -1; }
+  .terms-apps { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+
+/* Terms pages */
+.terms-hero { display: flex; align-items: center; gap: 20px; }
+.terms-icon { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+@media (max-width: 560px) {
+  .terms-hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .terms-apps a { gap: 10px; padding: 6px; font-size: 15px; }
+  .terms-apps img { width: 36px; height: 36px; }
+  .terms-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) { .site-nav.site-nav-static a { padding: 8px; white-space: nowrap; } .site-nav.site-nav-static { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; box-shadow: none; } }
