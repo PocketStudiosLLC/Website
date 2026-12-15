@@ -62,24 +62,25 @@ The site uses a top navigation bar with three tabs:
 Explain who Pocket Studios LLC is and what it builds.
 
 ### 4.2 Layout
-- Hero section with the studio name and a short tagline.
-- A short body section describing the studio.
-- An optional "What We Build" section with two cards: **Applications** and **Games**.
+See `tiles.png` for the reference sketch.
 
-### 4.3 Content (draft copy)
+- **Title box:** a dark navy brand panel (matching the app icons) with the studio name, a tagline, and a short description. On wide screens the product icons are arranged on its right side.
+- **Three shelves** below it: **Applications**, **Games**, and **Extensions**. Each shelf header shows an icon, the item count, and a "View all" link to the matching tab.
+- Each product is a rounded square tile showing its app icon, with its name underneath.
+- Hovering over or focusing a tile widens it into a card showing the product's name, description, and platforms next to the icon, outlined in the accent color. The card overlays its neighbors and opens leftward when there is not enough room on the right.
+- Clicking a tile opens the product's primary link.
+- On touch screens and narrow windows, tiles appear as full-width list cards with the details always visible.
+
+### 4.3 Content
 
 **Heading:** Pocket Studios LLC
 
-**Tagline:** Software development for PC and mobile.
+**Tagline:** Applications, games, and extensions for PC and mobile.
 
 **Body:**
-> Pocket Studios LLC is a software development studio that designs and builds applications and games for PC and mobile platforms. We are committed to delivering software that is reliable, intuitive, and carefully crafted. Our team focuses on thoughtful design, solid engineering, and a consistent experience across every platform we support.
+> Pocket Studios LLC is a software development studio that builds applications and games for PC and mobile platforms. Our goal is to provide software that is efficient and intuitive, built to help people get things done without unnecessary complexity. Our games are crafted to deliver engaging, polished experiences that players can pick up easily and enjoy for the long term.
 
-**What We Build:**
-- **Applications:** We develop practical, well-designed applications for Windows, Linux, Android, and Apple platforms.
-- **Games:** We create engaging games for PC and mobile devices with a focus on quality and polish.
-
-**Call to action:** A button labeled "View Our Work" that navigates to the Applications tab.
+Tile content comes from `data/products.js`.
 
 ---
 

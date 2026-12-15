@@ -1,9 +1,6 @@
 (function () {
   "use strict";
 
-  // Contact email shown on the Contact tab. Leave empty to show a placeholder.
-  const CONTACT_EMAIL = "";
-
   const PLATFORMS = { windows: "Windows", linux: "Linux", android: "Android", apple: "Apple" };
   const BROWSERS = { firefox: "Firefox", chrome: "Chrome" };
   const BADGE_LABELS = { ...PLATFORMS, ...BROWSERS };
@@ -25,7 +22,11 @@
     },
     contact: {
       title: "Contact | Pocket Studios LLC",
-      description: "Contact Pocket Studios LLC regarding our applications, games, and business opportunities."
+      description: "Contact Pocket Studios LLC for bug reports, support, and business inquiries."
+    },
+    privacy: {
+      title: "Privacy Policy | Pocket Studios LLC",
+      description: "How Pocket Studios LLC and its apps handle information, including advertising provided by Google AdMob."
     }
   };
 
@@ -256,23 +257,102 @@
     return card;
   }
 
+  // ---------- About tiles ----------
+
+  function primaryLink(product) {
+    const links = product.links || {};
+    return ["learnMore", "store", "download", "source"].map((key) => links[key]).find(Boolean) || "";
+  }
+
+  function buildTile(product) {
+    const url = primaryLink(product);
+    const tile = el(url ? "a" : "div", "tile");
+    if (url) {
+      tile.href = url;
+      if (/^https?:/.test(url)) {
+        tile.target = "_blank";
+        tile.rel = "noopener";
+      }
+    } else {
+      tile.tabIndex = 0;
+    }
+
+    const slot = el("div", "tile-slot");
+    const card = el("div", "tile-card");
+    const media = el("div", "tile-media");
+    media.setAttribute("aria-hidden", "true");
+    if (product.image) {
+      const img = el("img");
+      img.src = product.image;
+      img.alt = "";
+      img.loading = "lazy";
+      media.append(img);
+    } else {
+      media.append(el("span", "tile-letter", (product.name || "?").charAt(0).toUpperCase()));
+    }
+
+    const info = el("div", "tile-info");
+    info.append(el("h3", null, product.name));
+    if (product.description) info.append(el("p", null, product.description));
+    const platforms = (product.platforms || []).filter((p) => p in BADGE_LABELS);
+    if (platforms.length) {
+      const badges = el("ul", "badges");
+      badges.setAttribute("aria-label", "Platforms");
+      platforms.forEach((p) => badges.append(el("li", "badge", BADGE_LABELS[p])));
+      info.append(badges);
+    }
+
+    card.append(media, info);
+    slot.append(card);
+    const caption = el("span", "tile-caption", product.name);
+    caption.setAttribute("aria-hidden", "true");
+    tile.append(slot, caption);
+    return tile;
+  }
+
+  // Expand toward whichever side has room, so a tile near the right edge opens leftward.
+  function aimTile(event) {
+    const tile = event.target.closest && event.target.closest(".tile");
+    if (!tile) return;
+    const row = tile.closest(".tiles");
+    const openWidth = parseFloat(getComputedStyle(row).getPropertyValue("--tile-open")) || 0;
+    const roomRight = row.getBoundingClientRect().right - tile.getBoundingClientRect().left;
+    tile.classList.toggle("open-left", roomRight < openWidth);
+  }
+
+  function renderHome() {
+    // One icon per distinct image for the title box artwork.
+    const art = [...new Set(products.map((product) => product.image).filter(Boolean))].slice(0, 4);
+    $(".title-art").replaceChildren(...art.map((src) => {
+      const img = el("img");
+      img.src = src;
+      img.alt = "";
+      return img;
+    }));
+
+    $$(".tiles").forEach((row) => {
+      const items = products.filter((product) => product.type === row.dataset.type);
+      const count = $(`[data-count="${row.dataset.type}"]`);
+      if (count) count.textContent = items.length ? String(items.length) : "";
+      if (items.length) row.replaceChildren(...items.map(buildTile));
+      else row.replaceChildren(el("p", "tiles-empty", "New releases are coming soon."));
+      row.addEventListener("pointerover", aimTile);
+      row.addEventListener("focusin", aimTile);
+    });
+  }
+
   // ---------- Contact ----------
 
   function renderContact() {
-    const target = $("#contact-email");
-    if (CONTACT_EMAIL) {
-      const a = el("a", null, CONTACT_EMAIL);
-      a.href = "mailto:" + CONTACT_EMAIL;
-      target.replaceChildren(a);
-    } else {
-      target.replaceChildren(el("span", "placeholder", "Email address coming soon."));
-    }
+    const names = products.map((product) => product.name).filter(Boolean);
+    $("#contact-apps").replaceChildren(...names.map((name) => el("li", "badge", name)));
   }
 
   // ---------- Init ----------
 
   $("#year").textContent = String(new Date().getFullYear());
   renderContact();
+  renderHome();
   window.addEventListener("hashchange", showRoute);
   showRoute();
 })();

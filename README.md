@@ -16,9 +16,9 @@ Then visit http://localhost:8000.
 
 Add entries to `window.PRODUCTS` in [`data/products.js`](data/products.js). Each entry needs a `type` of `"application"`, `"game"`, or `"extension"` and a list of `platforms` (`windows`, `linux`, `android`, `apple`; extensions use `firefox`, `chrome`). Extensions appear in the Extensions tab. Thumbnails can go in an `images/` folder.
 
-## Setting the contact email
+## Contact details and privacy policy
 
-Set `CONTACT_EMAIL` at the top of [`app.js`](app.js).
+The email, phone, and mailing address are written directly in the Contact section of [`index.html`](index.html), and the Privacy Policy is the `#/privacy` section in the same file. Keep them in sync with the details entered in Google Play Console.
 
 ## Deploying
 

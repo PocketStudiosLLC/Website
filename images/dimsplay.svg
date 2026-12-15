@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="256" height="256">
+  <!-- Dimsplay launcher icon: the dim level ring from the main screen.
+       Matches app/src/main/res/drawable/ic_launcher_foreground.xml on @color/icon_bg. -->
+  <rect width="108" height="108" fill="#1F1D3A"/>
+  <path d="M54,32a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" fill="none" stroke="#3B3970" stroke-width="8"/>
+  <path d="M54,32A22,22 0,1 1,32 54" fill="none" stroke="#A78BFA" stroke-width="8" stroke-linecap="round"/>
+</svg>

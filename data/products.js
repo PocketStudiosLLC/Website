@@ -29,7 +29,7 @@ window.PRODUCTS = [
     type: "application",
     description: "View and control multiple Android phones over Wi-Fi from your PC, wirelessly install software, use a phone as an extra monitor, and remotely control other PCs.",
     platforms: ["windows", "linux", "android"],
-    image: "",
+    image: "images/test-bed.svg",
     links: { source: "https://github.com/PocketStudiosLLC/Test-Bed" }
   },
   {
@@ -38,7 +38,7 @@ window.PRODUCTS = [
     type: "application",
     description: "Dims your screen below the system's minimum brightness with a translucent overlay, for comfortable viewing in the dark.",
     platforms: ["android"],
-    image: "",
+    image: "images/dimsplay.svg",
     links: { source: "https://github.com/PocketStudiosLLC/Dimsplay" }
   },
   {
@@ -47,7 +47,7 @@ window.PRODUCTS = [
     type: "game",
     description: "An endless 3D stacking game. Move, rotate, and tip each piece into place to build the tallest tower you can.",
     platforms: ["android"],
-    image: "",
+    image: "images/3d-stacker.svg",
     links: { source: "https://github.com/PocketStudiosLLC/3D-Stacker" }
   },
   {
@@ -56,7 +56,7 @@ window.PRODUCTS = [
     type: "extension",
     description: "Adds transparency and a customizable background to YouTube and other sites.",
     platforms: ["firefox"],
-    image: "",
+    image: "images/recolor.svg",
     links: { source: "https://github.com/PocketStudiosLLC/Firefox-Recolor" }
   },
   {
@@ -65,7 +65,7 @@ window.PRODUCTS = [
     type: "extension",
     description: "Adds transparency and a customizable background to your browsing experience.",
     platforms: ["chrome"],
-    image: "",
+    image: "images/recolor.svg",
     links: { source: "https://github.com/PocketStudiosLLC/Recolor-for-Chrome" }
   }
 ];

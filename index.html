@@ -43,51 +43,41 @@
 
   <main id="main" tabindex="-1">
     <!-- About -->
-    <section class="view" data-route="about" aria-labelledby="about-title">
+    <section class="view view-home" data-route="about" aria-labelledby="about-title">
       <div class="container">
-        <div class="hero">
-          <p class="eyebrow">Software Development Studio</p>
-          <h1 id="about-title">Pocket Studios LLC</h1>
-          <p class="lede">Software development for PC and mobile.</p>
-        </div>
-
-        <div class="prose">
-          <p>Pocket Studios LLC is a software development studio that builds applications and games for PC and mobile platforms. Our goal is to provide software that is efficient and intuitive, built to help people get things done without unnecessary complexity. Our games are crafted to deliver engaging, polished experiences that players can pick up easily and enjoy for the long term.</p>
-        </div>
-
-        <h2 class="section-title">Featured Software</h2>
-        <article class="spotlight">
-          <div class="spotlight-head">
-            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 18h5M8.5 14v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="17" y="7" width="5" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            <div>
-              <h3>Test Bed</h3>
-              <ul class="badges" aria-label="Platforms"><li class="badge">Windows</li><li class="badge">Linux</li><li class="badge">Android</li></ul>
-            </div>
+        <header class="title-box">
+          <div class="title-copy">
+            <p class="title-eyebrow">Software Development Studio</p>
+            <h1 id="about-title">Pocket Studios LLC</h1>
+            <p class="title-tagline">Applications, games, and extensions for PC and mobile.</p>
+            <p class="title-body">Pocket Studios LLC is a software development studio that builds applications and games for PC and mobile platforms. Our goal is to provide software that is efficient and intuitive, built to help people get things done without unnecessary complexity. Our games are crafted to deliver engaging, polished experiences that players can pick up easily and enjoy for the long term.</p>
           </div>
-          <p>A desktop application for viewing and controlling multiple Android phones over Wi-Fi from a single window. Test Bed can wirelessly install software on your phones, use a phone as an extra monitor for your PC, reconnect saved phones automatically when their addresses change, and remotely control other PCs.</p>
-          <a class="button" href="https://github.com/PocketStudiosLLC/Test-Bed" target="_blank" rel="noopener">View on GitHub</a>
-        </article>
+          <div class="title-art" aria-hidden="true"></div>
+        </header>
 
-        <h2 class="section-title">What We Build</h2>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <h3>Applications</h3>
-            <p>Efficient, easy-to-use applications for Windows, Linux, Android, and Apple platforms.</p>
-          </article>
-          <article class="feature-card">
-            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 11v3M5.5 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1.1" fill="currentColor"/><circle cx="18" cy="13.5" r="1.1" fill="currentColor"/></svg>
-            <h3>Games</h3>
-            <p>Games for PC and mobile devices.</p>
-          </article>
-          <article class="feature-card">
-            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            <h3>Extensions</h3>
-            <p>Lightweight browser extensions for Firefox and Chrome.</p>
-          </article>
-        </div>
+        <section class="shelf" aria-labelledby="row-applications">
+          <div class="shelf-head">
+            <h2 id="row-applications" class="shelf-title"><svg class="row-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Applications<span class="shelf-count" data-count="application"></span></h2>
+            <a class="shelf-link" href="#/applications?type=applications">View all<span aria-hidden="true"> &rarr;</span></a>
+          </div>
+          <div class="tiles" data-type="application"></div>
+        </section>
 
-        <a class="button" href="#/applications">View Our Work</a>
+        <section class="shelf" aria-labelledby="row-games">
+          <div class="shelf-head">
+            <h2 id="row-games" class="shelf-title"><svg class="row-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 11v3M5.5 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1.1" fill="currentColor"/><circle cx="18" cy="13.5" r="1.1" fill="currentColor"/></svg>Games<span class="shelf-count" data-count="game"></span></h2>
+            <a class="shelf-link" href="#/applications?type=games">View all<span aria-hidden="true"> &rarr;</span></a>
+          </div>
+          <div class="tiles" data-type="game"></div>
+        </section>
+
+        <section class="shelf" aria-labelledby="row-extensions">
+          <div class="shelf-head">
+            <h2 id="row-extensions" class="shelf-title"><svg class="row-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Extensions<span class="shelf-count" data-count="extension"></span></h2>
+            <a class="shelf-link" href="#/extensions">View all<span aria-hidden="true"> &rarr;</span></a>
+          </div>
+          <div class="tiles" data-type="extension"></div>
+        </section>
       </div>
     </section>
 
@@ -156,14 +146,70 @@
           <h1 id="contact-title">Contact Us</h1>
         </div>
         <div class="prose">
-          <p>We welcome inquiries regarding our applications, games, and business opportunities. Please reach out using the information below, and a member of our team will respond as soon as possible.</p>
+          <p>Pocket Studios LLC is a software development studio that builds applications, games, and browser extensions for PC and mobile platforms.</p>
+          <p>Our inbox is open for bug reports, feature requests, technical support, and business inquiries, including partnerships and press. When reporting a bug, please include the name of the app, your device and operating system version, and the steps that lead to the issue. Screenshots or screen recordings are always helpful.</p>
         </div>
-        <div class="contact-card">
-          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          <div>
-            <p class="contact-label">Email</p>
-            <p class="contact-value" id="contact-email"></p>
+
+        <dl class="contact-list">
+          <div class="contact-row">
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Email</dt>
+            <dd><a href="mailto:pocketstudiosllc@gmail.com">pocketstudiosllc@gmail.com</a></dd>
           </div>
+          <div class="contact-row">
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Phone</dt>
+            <dd><a href="tel:+19546718724">+1 (954) 671-8724</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Address</dt>
+            <dd><address>Pocket Studios LLC<br>6260 Wiles Rd<br>Coral Springs, FL 33076<br>United States</address></dd>
+          </div>
+          <div class="contact-row">
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Response time</dt>
+            <dd>Within 2–14 business days</dd>
+          </div>
+        </dl>
+
+        <h2 class="contact-heading">Our Apps</h2>
+        <p class="contact-note">Support is provided for all software published by Pocket Studios LLC, including the following. Visit the <a href="#/applications">Applications</a> and <a href="#/extensions">Extensions</a> pages for details.</p>
+        <ul class="badges contact-apps" id="contact-apps" aria-label="Apps developed by Pocket Studios LLC"></ul>
+
+        <h2 class="contact-heading">Privacy</h2>
+        <p class="contact-note">Information about how our apps handle data, including advertising provided by Google AdMob, is available in our <a href="#/privacy">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section class="view" data-route="privacy" aria-labelledby="privacy-title" hidden>
+      <div class="container">
+        <div class="hero hero-compact">
+          <h1 id="privacy-title">Privacy Policy</h1>
+          <p class="lede">Effective December 14, 2026</p>
+        </div>
+        <div class="prose legal">
+          <p>This Privacy Policy describes how Pocket Studios LLC ("Pocket Studios," "we," "us," or "our") handles information in connection with the applications, games, and browser extensions we publish (together, the "Apps"). By using our Apps, you agree to the practices described in this policy.</p>
+
+          <h2>Information We Collect</h2>
+          <p>Pocket Studios LLC does not collect, store, sell, or share personal information from users of our Apps. Our Apps do not require you to create an account, and we do not operate servers that receive your personal data.</p>
+
+          <h2>Advertising and Google AdMob</h2>
+          <p>Some of our Apps display advertisements provided by Google AdMob, a service of Google LLC. AdMob may collect and process certain information from your device, such as the advertising ID, IP address, device and operating system details, app usage and interaction data, and approximate location, in order to deliver, measure, and personalize ads and to prevent fraud. This information is collected directly by Google and is governed by Google's policies. Pocket Studios LLC does not access or use this information for any other purpose.</p>
+          <p>For more information, please review <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites and apps that use its services</a>. On Android, you can reset your advertising ID or opt out of personalized ads in your device settings.</p>
+
+          <h2>Device Permissions</h2>
+          <p>Some Apps request device permissions that are required for their features to work. For example, an App may request network access to communicate with your other devices or to load advertisements, or permission to display over other apps in order to dim the screen below the system's minimum brightness. Permissions are used only to provide the App's features and are not used to collect personal information. You can review or revoke permissions at any time in your device settings, although some features may stop working.</p>
+
+          <h2>Data Stored on Your Device</h2>
+          <p>Some Apps save settings and preferences locally on your device so they are remembered between sessions. This information stays on your device and is not transmitted to Pocket Studios LLC. Removing the App deletes this data.</p>
+
+          <h2>Children's Privacy</h2>
+          <p>Pocket Studios LLC does not knowingly collect personal information from children under the age of 13. If you believe a child has provided personal information through one of our Apps, please contact us and we will take appropriate steps to address the concern.</p>
+
+          <h2>Changes to This Policy</h2>
+          <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date.</p>
+
+          <h2>Contact Us</h2>
+          <p>If you have questions about this Privacy Policy, please contact us:</p>
+          <p>Pocket Studios LLC<br>6260 Wiles Rd, Coral Springs, FL 33076, United States<br>Email: <a href="mailto:pocketstudiosllc@gmail.com">pocketstudiosllc@gmail.com</a><br>Phone: <a href="tel:+19546718724">+1 (954) 671-8724</a></p>
         </div>
       </div>
     </section>
@@ -177,6 +223,7 @@
         <a href="#/applications">Applications</a>
         <a href="#/extensions">Extensions</a>
         <a href="#/contact">Contact</a>
+        <a href="#/privacy">Privacy Policy</a>
       </nav>
     </div>
   </footer>
