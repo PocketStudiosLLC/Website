@@ -72,8 +72,8 @@
             <li><strong>App interactions and diagnostics</strong>, such as ad views and taps, app launch information, crash logs, and performance data</li>
             <li><strong>Device information</strong>, such as device model, operating system version, language, and network type</li>
           </ul>
-          <p>Google uses this data to deliver, measure, and (where permitted) personalize ads, to prevent fraud and abuse, and for analytics. This data is transmitted to Google over an encrypted connection and is processed under Google's own policies. Pocket Studios LLC does not receive, access, or use this data for any other purpose. For details, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites and apps that use its services</a>, and <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener">Google Mobile Ads SDK data disclosure</a>.</p>
-          <p><strong>Your ad choices.</strong> On Android you can delete or reset your advertising ID, or opt out of ads personalization, under <em>Settings &gt; Privacy &gt; Ads</em> (the exact path varies by device). You can also manage Google ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>. Where the law requires it, such as in the European Economic Area, the United Kingdom, and Switzerland, ads will not be personalized unless you have given consent.</p>
+          <p>Google uses this data to deliver, measure, and (where permitted) personalize ads, to prevent fraud and abuse, and for analytics. This data is transmitted to Google over an encrypted connection and is processed under Google's own policies. Pocket Studios LLC does not receive, access, or use this data for any other purpose. For details, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy<span class="sr-only"> (opens in new tab)</span></a>, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites and apps that use its services<span class="sr-only"> (opens in new tab)</span></a>, and <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener">Google Mobile Ads SDK data disclosure<span class="sr-only"> (opens in new tab)</span></a>.</p>
+          <p><strong>Your ad choices.</strong> On Android you can delete or reset your advertising ID, or opt out of ads personalization, under <em>Settings &gt; Privacy &gt; Ads</em> (the exact path varies by device). You can also manage Google ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com<span class="sr-only"> (opens in new tab)</span></a>. Where the law requires it, such as in the European Economic Area, the United Kingdom, and Switzerland, ads will not be personalized unless you have given consent.</p>
 
           <h2>Device Permissions and App Features</h2>
           <p>Some Apps request device permissions needed for their features. Permissions are used only to provide those features and never to collect personal information for Pocket Studios LLC. Examples:</p>
@@ -100,7 +100,7 @@
           <h2>Data Retention and Deletion</h2>
           <ul>
             <li><strong>On-device data</strong> is kept until you delete it. You can remove it at any time by clearing the App's storage in your device settings or by uninstalling the App or extension.</li>
-            <li><strong>Advertising data</strong> collected by Google is retained according to <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google's data retention policies</a>. You can reset or delete your advertising ID in your device settings at any time.</li>
+            <li><strong>Advertising data</strong> collected by Google is retained according to <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google's data retention policies<span class="sr-only"> (opens in new tab)</span></a>. You can reset or delete your advertising ID in your device settings at any time.</li>
             <li><strong>Support emails</strong> are kept only as long as needed to resolve your request. You can ask us to delete your correspondence by emailing <a href="mailto:pocketstudiosllc@gmail.com">pocketstudiosllc@gmail.com</a>, and we will do so within 30 days.</li>
           </ul>
 
@@ -142,6 +142,7 @@
         <a href="index.html#/extensions">Extensions</a>
         <a href="index.html#/contact">Contact</a>
         <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="accessibility.html">Accessibility</a>
       </nav>
     </div>
   </footer>
@@ -153,6 +154,13 @@
       toggle.addEventListener("click", function () {
         var open = nav.classList.toggle("is-open");
         toggle.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.focus();
+        }
       });
       document.getElementById("year").textContent = String(new Date().getFullYear());
     })();

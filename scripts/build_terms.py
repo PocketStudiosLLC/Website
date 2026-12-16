@@ -153,6 +153,7 @@ def page(app):
         <a href="../index.html#/about">About</a>
         <a href="../index.html#/contact">Contact</a>
         <a href="../privacy.html">Privacy Policy</a>
+        <a href="../accessibility.html">Accessibility</a>
       </nav>
     </div>
   </footer>

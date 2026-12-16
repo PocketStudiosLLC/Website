@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility Statement | Pocket Studios LLC</title>
+  <meta name="description" content="Pocket Studios LLC's commitment to accessibility, the standard we follow, and how to report an accessibility problem.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Accessibility Statement | Pocket Studios LLC">
+  <meta property="og:description" content="Our commitment to accessibility and how to report a problem.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html#/about" aria-label="Pocket Studios LLC home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor"/>
+          <path d="M9 12h14v5a7 7 0 0 1-14 0z" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Pocket Studios</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html#/about">About</a>
+        <a href="index.html#/applications">Applications</a>
+        <a href="index.html#/extensions">Extensions</a>
+        <a href="index.html#/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="view" aria-labelledby="a11y-title">
+      <div class="container">
+        <div class="hero hero-compact">
+          <h1 id="a11y-title">Accessibility Statement</h1>
+          <p class="lede">Last reviewed December 15, 2026</p>
+        </div>
+        <div class="prose legal">
+          <p>Pocket Studios LLC is committed to making our website and software usable by everyone, including people with disabilities. We want all visitors to be able to learn about our apps, read our policies, and contact us without barriers.</p>
+
+          <h2>Our Standard</h2>
+          <p>We aim for this website to conform to the <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.1, Level AA<span class="sr-only"> (opens in new tab)</span></a>. These guidelines are widely used to measure accessibility under laws such as the Americans with Disabilities Act (ADA) in the United States and comparable laws in other countries.</p>
+
+          <h2>What We Have Done</h2>
+          <ul>
+            <li>Text and controls meet WCAG AA color contrast in both light and dark mode.</li>
+            <li>Every page and control can be used with a keyboard alone, with a visible focus indicator and a "Skip to content" link.</li>
+            <li>Pages use headings, landmarks, and labels so screen readers can navigate them, and decorative images are hidden from assistive technology.</li>
+            <li>Changes such as moving between sections or filtering apps are announced to screen reader users.</li>
+            <li>Links that open a new tab say so to screen reader users.</li>
+            <li>Animations are reduced when your device is set to reduce motion.</li>
+            <li>The layout works when zoomed and on small screens, without horizontal scrolling.</li>
+          </ul>
+
+          <h2>Known Limitations</h2>
+          <p>Some content we link to, such as GitHub repositories, app stores, and Google's policy pages, is provided by third parties and is outside our control. We review this site periodically, but some issues may remain. If you find one, please tell us.</p>
+
+          <h2>Report a Problem or Request Help</h2>
+          <p>If you have difficulty using any part of this website or our apps, or need information in a different format, please contact us. Tell us the page or app, what you were trying to do, and the assistive technology you use, if any. We aim to respond within 2 to 14 business days and will work with you to provide the information or service you need.</p>
+          <p>Pocket Studios LLC<br>6260 Wiles Rd, Coral Springs, FL 33076, United States<br>Email: <a href="mailto:pocketstudiosllc@gmail.com">pocketstudiosllc@gmail.com</a><br>Phone: <a href="tel:+19546718724">+1 (954) 671-8724</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Pocket Studios LLC. All rights reserved.</p>
+      <nav aria-label="Footer">
+        <a href="index.html#/about">About</a>
+        <a href="index.html#/applications">Applications</a>
+        <a href="index.html#/extensions">Extensions</a>
+        <a href="index.html#/contact">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="accessibility.html" aria-current="page">Accessibility</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector(".nav-toggle");
+      var nav = document.getElementById("site-nav");
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.focus();
+        }
+      });
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>

@@ -68,7 +68,20 @@
     if (route === "extensions") renderExtensions();
 
     window.scrollTo(0, 0);
+
+    // On navigation (not first load), move focus to the new view's heading so
+    // keyboard and screen reader users land on the new content.
+    if (hasNavigated) {
+      const heading = $(`.view[data-route="${route}"] h1`);
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    }
+    hasNavigated = true;
   }
+
+  let hasNavigated = false;
 
   // ---------- Mobile menu ----------
 
@@ -118,7 +131,10 @@
       closeFilter();
       filterButton.focus();
     }
-    closeMenu();
+    if (nav.classList.contains("is-open")) {
+      closeMenu();
+      navToggle.focus();
+    }
   });
 
   filterPanel.addEventListener("change", (event) => {
@@ -174,6 +190,7 @@
 
   function renderProducts() {
     syncFilterControls();
+    let shown = 0;
 
     const showAll = filters.types.size === 0 || filters.types.size === Object.keys(TYPES).length;
     const split = $(".split");
@@ -185,6 +202,7 @@
 
       const all = products.filter((product) => product.type === type);
       const visible = all.filter(matchesPlatform);
+      if (!col.hidden) shown += visible.length;
 
       const list = $(".card-list", col);
       list.replaceChildren(...visible.map(buildCard));
@@ -195,6 +213,8 @@
         ? "New releases are coming soon."
         : "No items match the selected filters.";
     }
+
+    $("#results-status").textContent = `${shown} ${shown === 1 ? "item" : "items"} shown`;
   }
 
   function renderExtensions() {
@@ -208,6 +228,12 @@
     if (className) node.className = className;
     if (text) node.textContent = text;
     return node;
+  }
+
+  function markNewTab(link) {
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.append(el("span", "sr-only", " (opens in new tab)"));
   }
 
   function buildCard(product) {
@@ -243,10 +269,7 @@
       links.forEach(([key, url]) => {
         const a = el("a", null, LINK_LABELS[key]);
         a.href = url;
-        if (/^https?:/.test(url)) {
-          a.target = "_blank";
-          a.rel = "noopener";
-        }
+        if (/^https?:/.test(url)) markNewTab(a);
         wrap.append(a);
       });
       body.append(wrap);
@@ -268,12 +291,10 @@
     const tile = el(url ? "a" : "div", "tile");
     if (url) {
       tile.href = url;
-      if (/^https?:/.test(url)) {
-        tile.target = "_blank";
-        tile.rel = "noopener";
-      }
     } else {
       tile.tabIndex = 0;
+      tile.setAttribute("role", "group");
+      tile.setAttribute("aria-label", product.name || "Product");
     }
 
     const slot = el("div", "tile-slot");
@@ -306,6 +327,7 @@
     const caption = el("span", "tile-caption", product.name);
     caption.setAttribute("aria-hidden", "true");
     tile.append(slot, caption);
+    if (url && /^https?:/.test(url)) markNewTab(tile);
     return tile;
   }
 
