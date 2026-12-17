@@ -1,6 +1,6 @@
 POCKET STUDIOS LLC - PRIVACY & COMPLIANCE GUIDELINES FOR APPS
 =============================================================
-Last updated: December 15, 2026
+Last updated: December 16, 2026
 
 PURPOSE
 -------
@@ -110,6 +110,16 @@ Pocket Studios LLC collects NO information about users.
     while active and require explicit user action to start.
   - Any NEW kind of permission or device data access must be described in
     the "Device Permissions and App Features" section of the Privacy Policy.
+  - Accessibility services (Google Play Accessibility API policy):
+      - Describe exactly what the service does, and what it does NOT read
+        or collect, in the Privacy Policy's permissions section and in the
+        app's Terms of Service (data_note in build_terms.py).
+      - Show an in-app disclosure that explains the use and asks the user
+        to agree BEFORE sending them to Accessibility settings.
+      - Set canRetrieveWindowContent="false" and listen to no events unless
+        the feature truly needs screen content.
+      - Fill in the Play Console Accessibility API declaration and keep it
+        consistent with the policy wording.
 
 
 5. BROWSER EXTENSIONS

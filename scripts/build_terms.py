@@ -11,11 +11,14 @@ EFFECTIVE = "December 15, 2026"
 ROOT = Path(__file__).resolve().parent.parent
 
 # ads: True if the app includes Google AdMob. kind: "app" or "extension".
+# Optional: effective (overrides EFFECTIVE for that app), data_note (extra
+# sentences added to that app's "Privacy and Data" section).
 APPS = [
     {"id": "test-bed", "name": "Test Bed", "kind": "app", "ads": False,
      "where": "Windows, Linux, and Android"},
     {"id": "dimsplay", "name": "Dimsplay", "kind": "app", "ads": True,
-     "where": "Android, including through Google Play"},
+     "where": "Android, including through Google Play", "effective": "December 16, 2026",
+     "data_note": "The optional Extra dark feature uses Android's Accessibility Service API only to draw a dark layer over the screen, past the 80% limit that ordinary overlays have. It does not read, collect, store, or share any screen content, text you type, or other personal or sensitive data, and nothing it handles leaves your device. The App explains this and asks for your agreement before you turn it on, and you can turn it off at any time in your device's Accessibility settings."},
     {"id": "3d-stacker", "name": "3D Stacker", "kind": "app", "ads": False,
      "where": "Android"},
     {"id": "recolor", "name": "Recolor", "kind": "extension", "ads": False,
@@ -99,7 +102,7 @@ def page(app):
           <img class="terms-icon" src="../images/{app['id']}.svg" alt="" width="64" height="64">
           <div>
             <h1 id="terms-title">{n} Terms of Service</h1>
-            <p class="lede">Effective {EFFECTIVE}</p>
+            <p class="lede">Effective {app.get("effective", EFFECTIVE)}</p>
           </div>
         </div>
         <div class="prose legal">
@@ -113,7 +116,7 @@ def page(app):
 {ads_section(app)}
 
           <h2>4. Privacy and Data</h2>
-          <p>Pocket Studios LLC does not collect, store, sell, or share personal information about you. Settings and other App data are stored only on your device. {data_ads} Full details are in our <a href="../privacy.html">Privacy Policy</a>, which forms part of these Terms.</p>
+          <p>Pocket Studios LLC does not collect, store, sell, or share personal information about you. Settings and other App data are stored only on your device. {data_ads} {(escape(app["data_note"], quote=False) + " ") if app.get("data_note") else ""}Full details are in our <a href="../privacy.html">Privacy Policy</a>, which forms part of these Terms.</p>
 
           <h2>5. App Provided "As Is"</h2>
           <p>The App is provided "AS IS" and "AS AVAILABLE," without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement, to the fullest extent permitted by law. We do not warrant that the App will be uninterrupted, error-free, secure, compatible with every device, or that defects will be corrected. You use the App at your own risk.</p>
