@@ -343,7 +343,10 @@
 
   function renderHome() {
     // One icon per distinct image for the title box artwork.
-    const art = [...new Set(products.map((product) => product.image).filter(Boolean))].slice(0, 4);
+    const art = [...new Set(products
+      .filter((product) => product.banner !== false)
+      .map((product) => product.image)
+      .filter(Boolean))].slice(0, 4);
     $(".title-art").replaceChildren(...art.map((src) => {
       const img = el("img");
       img.src = src;

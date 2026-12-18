@@ -9,6 +9,8 @@
 //   platforms   Any of "windows", "linux", "android", "apple"
 //               (extensions use "firefox", "chrome")
 //   image       Optional path to a square thumbnail (e.g. "images/my-app.png")
+//   banner      Optional; set to false to keep the image out of the home
+//               page title banner (which shows the first four images)
 //   links       Optional { learnMore, store, download, source } URLs
 //               (extensions on both browsers can use sourceFirefox and
 //               sourceChrome instead of source)
@@ -44,25 +46,32 @@ window.PRODUCTS = [
     links: { source: "https://github.com/PocketStudiosLLC/Dimsplay" }
   },
   {
+    id: "gym",
+    name: "Gym",
+    type: "application",
+    description: "Log your workouts and track your macros, with a built-in workout stopwatch and daily and weekly progress charts.",
+    platforms: ["android"],
+    image: "images/gym.svg",
+    links: { source: "https://github.com/PocketStudiosLLC/Gym" }
+  },
+  {
     id: "3d-stacker",
     name: "3D Stacker",
     type: "game",
     description: "An endless 3D stacking game. Move, rotate, and tip each piece into place to build the tallest tower you can.",
     platforms: ["android"],
     image: "images/3d-stacker.svg",
+    banner: false,
     links: { source: "https://github.com/PocketStudiosLLC/3D-Stacker" }
   },
   {
-    id: "recolor",
-    name: "Recolor",
+    id: "custom-display",
+    name: "Custom Display",
     type: "extension",
-    description: "Adds transparency and a customizable background to YouTube and other sites.",
-    platforms: ["firefox", "chrome"],
-    image: "images/recolor.svg",
-    links: {
-      sourceFirefox: "https://github.com/PocketStudiosLLC/Firefox-Recolor",
-      sourceChrome: "https://github.com/PocketStudiosLLC/Recolor-for-Chrome"
-    }
+    description: "Puts your own wallpaper behind YouTube, YouTube Music, and other sites, with YouTube Music options to hide music videos and simplify the home page.",
+    platforms: ["firefox"],
+    image: "images/custom-display.svg",
+    links: { source: "https://github.com/PocketStudiosLLC/Firefox-Custom-Display" }
   },
   {
     id: "time-manager",

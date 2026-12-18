@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="256" height="256">
+  <!-- Gym launcher icon: a dumbbell. Matches
+       app/src/main/res/drawable/ic_launcher_foreground.xml on #1E88E5. -->
+  <rect width="108" height="108" fill="#1E88E5"/>
+  <path d="M30,44h6v20h-6z M38,38h7v32h-7z M63,38h7v32h-7z M72,44h6v20h-6z M45,51h18v6h-18z" fill="#FFFFFF"/>
+</svg>
